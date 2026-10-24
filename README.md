@@ -1,6 +1,6 @@
 # BetterGoogleMaps - A Better Approach to Navigate Traffic
 
-Understand the concept first from: https://github.com/Darshcmd/BetterGoogleMapsConcept
+Understand the concept first from: https://github.com/Darshcmd/BetterGoogleMapsConcept/
 
 **Running on the FlowTwin engine** · FastAPI + OSMnx + NetworkX + Leaflet
 <br>
