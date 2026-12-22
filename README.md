@@ -52,8 +52,8 @@ Spreading demand over a small portfolio of alternative routes exploits the
 network's spare capacity.
 
 <p align="center">
-  <img src="docs/images/01-one-pipe.png" alt="A black creature empties a bucket labelled everyone into the funnel of one short pipe, which swells under the load and slows down, while two other pipes to the same tub stay dry" width="100%" />
-  <br><em>The baseline: all N travellers on the free-flow shortest path, while slower alternatives stay empty.</em>
+  <img src="docs/images/chennai-flows.png" alt="Two maps of the same Chennai roads from Guindy to Chennai Central. Left, one thick red route carries all 2,000 travellers, averaging 21.7 minutes. Right, blue routes carrying 904, 808 and 288 travellers average 17.1 minutes." width="100%" />
+  <br><em>Guindy → Chennai Central, N = 2000. Line width is flow, with parallel carriageways merged; grey roads are the main-road subset stored with the run. Saved run from before the current projected-gradient solver. Map data © OpenStreetMap contributors.</em>
 </p>
 
 ### 1.2 Contributions
@@ -100,8 +100,8 @@ This is a nonlinear assignment problem; we solve it heuristically with a damped
 Method of Successive Averages (§4.3).
 
 <p align="center">
-  <img src="docs/images/03-bulging-hose.png" alt="A hose that stays thin up to capacity and then swells steeply, with a black creature on top tightening a metal hoop that stops it at three times its normal size" width="100%" />
-  <br><em>Edge travel time under BPR: about +15% at capacity, a steep climb beyond it, and a hard stop at the 3× cap.</em>
+  <img src="docs/images/bpr-curve.png" alt="Line chart of cost against flow over capacity. Travel time is 1.15 times free-flow at capacity and is held at 3 from about 1.9 times capacity. Marginal cost is 1.75 at capacity and climbs much faster. Free-flow time stays flat at 1." width="100%" />
+  <br><em>BPR with α = 0.15, β = 4, computed from the repository code. Marginal cost adds the delay one more traveller causes everyone else, 1 + α(β + 1)(x/c)<sup>β</sup>.</em>
 </p>
 
 ---
@@ -244,8 +244,8 @@ flowchart TB
 ```
 
 <p align="center">
-  <img src="docs/images/04-manifold.png" alt="A black creature stretched between two valves moves some flow from a pipe with a high gauge to a cheaper one, while a newly attached third pipe is still empty" width="100%" />
-  <br><em>Each pass shifts some flow off routes with a high marginal cost, may add a new route, and keeps the best split seen so far.</em>
+  <img src="docs/images/solver-simplex.png" alt="Left, a triangle of all possible splits over three routes, with person-time contours and the solver path from everyone on route A to a mixed split. Right, the marginal costs of the three routes start far apart and meet near 787 seconds within four iterations." width="100%" />
+  <br><em>The current solver on a synthetic three-route network, N = 3000. Projected-gradient steps move flow until every used route has nearly the same marginal cost.</em>
 </p>
 
 Key design decisions:
@@ -261,11 +261,6 @@ Key design decisions:
   of edges (`MIN_ROUTE_EDGE_OVERLAP = 0.70`).
 - **Exact integer split**: largest-remainder rounding guarantees
   `Σ flows = N` with no fractional travellers.
-
-<p align="center">
-  <img src="docs/images/02-many-spouts.png" alt="A black creature tips a watering can with three spouts of different widths, and all of the water lands in the same tub" width="100%" />
-  <br><em>The split differs per route, but every one of the N travellers is assigned to exactly one of them.</em>
-</p>
 
 ## 5. Algorithm Components
 
@@ -332,6 +327,11 @@ convenience — every value is computed from the executed graph and algorithm).
 
 **Mean improvement ≈ 21%** in network-wide person-time. Typical runs use
 2–3 routes and converge within 6–10 iterations (reason: `no_improvement`).
+
+<p align="center">
+  <img src="docs/images/saved-presets.png" alt="Paired dot plot of average time per traveller for 21 Chennai trips, one route against the collective split, sorted by time saved from 45.1 percent for Airport to VIT down to zero for three trips." width="100%" />
+  <br><em>All 21 saved N = 2000 presets, including the three with no gain (mean saving 18.1%). These runs were saved before the current projected-gradient solver.</em>
+</p>
 
 ### 6.2 Discussion
 
@@ -490,8 +490,6 @@ patience 4, tolerance 1e-4.
 Map data © OpenStreetMap contributors (ODbL). Geocoding by Nominatim.
 Built with FastAPI, OSMnx, NetworkX, Shapely, Leaflet. Independent
 implementation inspired by the GiggleMaps collective-routing concept.
-
-Illustrations in the style of [Ian Xiaohei Illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) by Ian (MIT).
 
 ## MADE WITH LOVE BY DARSH SONI ❤️
 
