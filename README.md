@@ -51,6 +51,11 @@ high demand concentrated on one corridor, congestion delays every follower.
 Spreading demand over a small portfolio of alternative routes exploits the
 network's spare capacity.
 
+<p align="center">
+  <img src="docs/images/01-one-pipe.png" alt="A black creature empties a bucket labelled everyone into the funnel of one short pipe, which swells under the load and slows down, while two other pipes to the same tub stay dry" width="100%" />
+  <br><em>The baseline: all N travellers on the free-flow shortest path, while slower alternatives stay empty.</em>
+</p>
+
 ### 1.2 Contributions
 
 1. **A complete, reproducible pipeline** from a free geocoder (Nominatim) and
@@ -93,6 +98,11 @@ where edge travel time follows the **BPR (Bureau of Public Roads)** function:
 with a defensive cap `tₑ ≤ 3 · t₀ₑ` and a capacity floor of 100 veh/h.
 This is a nonlinear assignment problem; we solve it heuristically with a damped
 Method of Successive Averages (§4.3).
+
+<p align="center">
+  <img src="docs/images/03-bulging-hose.png" alt="A hose that stays thin up to capacity and then swells steeply, with a black creature on top tightening a metal hoop that stops it at three times its normal size" width="100%" />
+  <br><em>Edge travel time under BPR: about +15% at capacity, a steep climb beyond it, and a hard stop at the 3× cap.</em>
+</p>
 
 ---
 
@@ -233,6 +243,11 @@ flowchart TB
     T -- "continue" --> L
 ```
 
+<p align="center">
+  <img src="docs/images/04-manifold.png" alt="A black creature stretched between two valves moves some flow from a pipe with a high gauge to a cheaper one, while a newly attached third pipe is still empty" width="100%" />
+  <br><em>Each pass shifts some flow off routes with a high marginal cost, may add a new route, and keeps the best split seen so far.</em>
+</p>
+
 Key design decisions:
 
 - **Damping (0.4)** prevents oscillation between two attractive routes; only
@@ -246,6 +261,11 @@ Key design decisions:
   of edges (`MIN_ROUTE_EDGE_OVERLAP = 0.70`).
 - **Exact integer split**: largest-remainder rounding guarantees
   `Σ flows = N` with no fractional travellers.
+
+<p align="center">
+  <img src="docs/images/02-many-spouts.png" alt="A black creature tips a watering can with three spouts of different widths, and all of the water lands in the same tub" width="100%" />
+  <br><em>The split differs per route, but every one of the N travellers is assigned to exactly one of them.</em>
+</p>
 
 ## 5. Algorithm Components
 
@@ -470,6 +490,8 @@ patience 4, tolerance 1e-4.
 Map data © OpenStreetMap contributors (ODbL). Geocoding by Nominatim.
 Built with FastAPI, OSMnx, NetworkX, Shapely, Leaflet. Independent
 implementation inspired by the GiggleMaps collective-routing concept.
+
+Illustrations in the style of [Ian Xiaohei Illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) by Ian (MIT).
 
 ## MADE WITH LOVE BY DARSH SONI ❤️
 
